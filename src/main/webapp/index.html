@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberbullying Detection System</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        height: 100vh;
+        width: 100%;
+        background: radial-gradient(circle at center, #0a0f2c, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #e0e0e0;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    .background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: url('img/bg4.jpg') repeat;
+        opacity: 0.15;
+        animation: moveGrid 25s linear infinite;
+    }
+
+    @keyframes moveGrid {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 50px 70px;
+        background: rgba(15, 25, 55, 0.7);
+        border-radius: 20px;
+        border: 1px solid rgba(0, 150, 255, 0.5);
+        box-shadow: 0 0 30px rgba(0, 150, 255, 0.4);
+        backdrop-filter: blur(10px);
+        max-width: 800px;
+    }
+
+    .lock-icon {
+        font-size: 70px;
+        color: #00e6ff;
+        animation: glowLock 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowLock {
+        from { text-shadow: 0 0 10px #00e6ff, 0 0 20px #00b3ff; }
+        to { text-shadow: 0 0 30px #00e6ff, 0 0 60px #0077ff; }
+    }
+
+    h1 {
+        font-family: 'Orbitron', sans-serif;
+        color: #00b3ff;
+        font-size: 2.8em;
+        letter-spacing: 2px;
+        margin-top: 20px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .subtitle {
+        font-size: 1.2em;
+        color: #8ec8ff;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    p {
+        font-size: 1.1em;
+        color: #d0d0d0;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto 40px;
+    }
+
+    /* Main Start Button Styling */
+    .btn {
+        padding: 14px 45px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        color: #fff;
+        background: linear-gradient(90deg, #007bff, #00e6ff);
+        box-shadow: 0 0 25px rgba(0, 174, 255, 0.5);
+        font-weight: bold;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 40px rgba(0, 174, 255, 0.8);
+    }
+
+    /* Glowing Admin Button */
+    .admin-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 30px;
+        background: linear-gradient(90deg, #007bff, #00e6ff);
+        color: white;
+        border-radius: 35px;
+        text-decoration: none;
+        font-weight: bold;
+        letter-spacing: 1px;
+        box-shadow: 0 0 25px rgba(0, 174, 255, 0.5);
+        transition: all 0.3s ease;
+        z-index: 999;
+    }
+
+    .admin-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(0, 174, 255, 0.8);
+    }
+
+    /* Animated glowing circles */
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid rgba(0, 174, 255, 0.3);
+        animation: pulse 5s infinite ease-in-out;
+    }
+
+    .circle:nth-child(1) { width: 400px; height: 400px; animation-delay: 0s; }
+    .circle:nth-child(2) { width: 500px; height: 500px; animation-delay: 1s; }
+    .circle:nth-child(3) { width: 650px; height: 650px; animation-delay: 2s; }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.4; }
+        50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+</style>
+
+<script>
+    function adminLogin() {
+        let pwd = prompt("Enter Admin Password:");
+
+        if (pwd === "admin123") {
+            window.location.href = "admin_home.jsp";
+        } else {
+            alert("Incorrect Password! Access Denied.");
+        }
+    }
+</script>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="container">
+    <div class="lock-icon">🔒</div>
+    <h1>Cyberbullying Detection System</h1>
+    <div class="subtitle">Easy to Use • Secure • Intelligent</div>
+    <p>
+        Our Cyberbullying Detection System identifies harmful or abusive online comments using advanced NLP. 
+        It highlights offensive content, issues warnings, and helps build a safer digital environment.
+    </p>
+    <button class="btn" onclick="location.href='login.html'">Get Started</button>
+</div>
+
+<!-- Glowing Admin Button (bottom-right) -->
+<a class="admin-btn" onclick="adminLogin()">Admin Login</a>
+
+</body>
+</html>

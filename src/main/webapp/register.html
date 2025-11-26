@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Cyberbullying Detection System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        /* Base styles for the dark, futuristic theme */
+        body {
+            height: 100vh;
+            width: 100%;
+            /* Deep dark background with a blue radial glow */
+            background: radial-gradient(circle at center, #0a0f2c, #000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #e0e0e0;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+        }
+
+        /* Animated grid effect for background */
+        .background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* Using the background image URL from the login page for exact visual consistency */
+            background: url('img/bg4.jpg') repeat;
+            opacity: 0.15;
+            animation: moveGrid 25s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        /* Main container/card styling */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 50px 70px;
+            /* Semi-transparent dark background */
+            background: rgba(15, 25, 55, 0.7);
+            border-radius: 20px;
+            /* Neon blue border and glow */
+            border: 1px solid rgba(0, 150, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.4);
+            backdrop-filter: blur(10px);
+            width: min(90%, 450px); /* Responsive width */
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #00bfff; /* Neon Blue */
+            text-shadow: 0 0 15px #00bfff, 0 0 25px rgba(0, 191, 255, 0.5);
+            font-weight: 700;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* Consistent spacing between inputs and button */
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 12px; /* Increased padding for better touch targets */
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            border: 1px solid #00bfff;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        input::placeholder {
+            color: #aaa;
+            opacity: 0.8;
+        }
+
+        button {
+            background: #00bfff;
+            border: none;
+            padding: 14px 40px;
+            margin-top: 15px; /* Spacing above the button */
+            border-radius: 8px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+            box-shadow: 0 0 15px #00bfff;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #0080ff;
+            box-shadow: 0 0 25px #00bfff, 0 0 5px #fff;
+            transform: translateY(-2px);
+        }
+
+        p {
+            margin-top: 30px;
+            font-size: 0.95em;
+        }
+
+        a {
+            color: #00bfff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            text-shadow: 0 0 10px #00bfff;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 30px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background animation layer -->
+    <div class="background"></div>
+
+    <div class="container">
+        <!-- Title matching the screenshot -->
+        <h1>Create Account</h1>
+        
+        <!-- Updated Form Structure -->
+        <form action="register" method="post">
+            <!-- Added meaningful placeholders to guide the user -->
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <!-- Corrected name attribute for confirm password -->
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            
+            <!-- Using the styled <button> element -->
+            <button type="submit">Register</button>
+        </form>
+        
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+</body>
+</html>
